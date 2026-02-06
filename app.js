@@ -1,7 +1,7 @@
-import express from "express";
 import dotenv from "dotenv";
-import logger from "./utils/logger.js";
-import "./utils/crons/cronSchedular.js";
+import express from "express";
+import logger from "./src/utils/logger.js";
+import "./src/utils/crons/cronSchedular.js";
 
 dotenv.config();
 const app = express();
@@ -28,9 +28,6 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   logger.info(`Server running on port ${PORT}`);
   logger.info(`HUBSPOT_API_KEY: ${process.env.HUBSPOT_API_KEY}`);
-
 });
-
-
 
 export default app;
